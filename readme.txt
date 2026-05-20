@@ -7,6 +7,12 @@ There is a folder named "memory", where the memory data stays stored in json for
 Summary of methods:
 __init__(self, agentId): starts an object for an agent (agentId).
 
+load_id_control(self): loads next memory id. Used for controlling the next id to be used (like an auto increment in DB).
+
+save_id_control(self): loads next memory id. Used for controlling the next id to be used (like an auto increment in DB).
+
+update_next_id(self): updates next memory id (+1). Used for controlling the next id to be used (like an auto increment in DB).
+
 save_to_json(self, key, data, filename): saves a new information (data) about something (key) into the memory (filename).
 
 load_from_json(self, filename): loads the memory from someone.

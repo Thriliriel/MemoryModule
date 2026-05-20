@@ -13,6 +13,24 @@ class MemoryModule:
         # using all-mpnet-base-v2 for 768 size embeddings
         self.model = SentenceTransformer('all-mpnet-base-v2')
 
+        #loads the next id to be used
+        self.load_id_control()
+        print(self.nextId)
+
+    def load_id_control(self):
+        file = open("idControl.txt", "r")
+        self.nextId = int(file.readline())
+        file.close()
+
+    def save_id_control(self):
+        file = open("idControl.txt", "w")
+        file.write(str(self.nextId))
+        file.close()
+
+    def update_next_id(self):
+        self.nextId += 1
+        self.save_id_control()
+
     def save_to_json(self, key, data, filename):
         #loads memory first
         savedMemory = self.load_from_json(filename)
@@ -97,6 +115,7 @@ class MemoryModule:
         
             # json
             newMemoryStream = {
+                "id": self.nextId,
                 "type": objectType,
                 "description": description,
                 "importance": importance,
@@ -106,6 +125,9 @@ class MemoryModule:
                 "reflection": reflection,
                 "pointers": pointers
             }
+
+            #since we used nextId, update it
+            self.update_next_id()
 
             #save
             self.save_to_json(str(objectId), newMemoryStream, filename)
@@ -223,9 +245,9 @@ if __name__ == '__main__':
     # Format it as YYYY-MM-DD HH:MM:SS
     formatted_timestamp = now.strftime("%Y-%m-%d %H:%M:%S")
 
-    #newMemory.insertMemoryStream(2, 0, "I met Paul today", 0.8, formatted_timestamp)
-    #newMemory.insertMemoryStream(10, 1, "The stove is burning", 1, formatted_timestamp)
-    newMemory.insertMemoryStream(1, 0, "Maybe i need to meet more people", 0.5, formatted_timestamp, True, ["I met Paul today"])
+    newMemory.insertMemoryStream(2, 0, "I met Paul today", 0.8, formatted_timestamp)
+    newMemory.insertMemoryStream(10, 1, "The stove is burning", 1, formatted_timestamp)
+    newMemory.insertMemoryStream(1, 0, "Maybe i need to meet more people", 0.5, formatted_timestamp, True, [1])
 
     scores = newMemory.retrieveMemoryStream("I have a stove", newMemory.memoryDir+str(newMemory.agentId)+".json")
 
